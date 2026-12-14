@@ -30,7 +30,7 @@ lake env lean PaperResults.lean
 The last command prints one line per result, for example
 
 ```
-OK  JET Theorem 2 (with Lemma B.5): trichotomy, trichotomy_exclusive, IsSystemPath.eventually_mem_equilibriumSet
+OK  JET Theorem 2: trichotomy, trichotomy_exclusive, IsSystemPath.eventually_mem_equilibriumSet
 ```
 
 A missing proof or a nonstandard axiom would give an error instead.

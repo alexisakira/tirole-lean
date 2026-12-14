@@ -42,12 +42,12 @@ These follow the text of the JET paper.
 | Theorem 1 (bubbleless equilibrium) | `BubblelessExistence` / `SystemContext.exists_unique_bubbleless`, `exists_unique_bubbleless_of_growth` | `G_d < R*` is stated as: `D_t ≤ c^t` eventually, for some `0 < c < R*` |
 | Lemma 3.2 (impossibility of bubbles I) | `BubbleImpossibility` / `IsSystemPath.isBubbleless_of_not_summable` | |
 | Lemma 3.3 (impossibility of bubbles II) | `BubbleImpossibility` / `IsSystemPath.unique_bubbleless_limsup` | |
-| Proposition 3.4 (long-run behavior), Lemmas B.1-B.4 | `LongRun` / `IsSystemPath.longRun`, `k_converges`, `outcome_of_antitone`, `outcome_of_fall_le`, `outcome_of_fall_gt` | `R ≥ G_d` is stated as: `D_t ≤ c^t` eventually, for every `c > R` |
+| Proposition 3.4 (long-run behavior), Lemma B.1 | `LongRun` / `IsSystemPath.longRun`, `k_converges`, `outcome_of_antitone`, `outcome_of_fall_le`, `outcome_of_fall_gt` | `R ≥ G_d` is stated as: `D_t ≤ c^t` eventually, for every `c > R`. Lemmas B.2-B.4 are proved in the form the proof uses: each case leads to one of the outcomes of Proposition 3.4 |
 | Corollary 3.5 (unique asymptotically bubbly equilibrium) | `LongRun` / `IsSystemPath.asymptoticallyBubbly_unique` | |
-| Theorem 2 (trichotomy), Lemma B.5 | `Trichotomy` / `trichotomy`, `trichotomy_exclusive`, `IsSystemPath.eventually_mem_equilibriumSet` | |
+| Theorem 2 (trichotomy) | `Trichotomy` / `trichotomy`, `trichotomy_exclusive`, `IsSystemPath.eventually_mem_equilibriumSet` | Lemma B.5 is proved in the form the proof uses: `p_0 + η` is an equilibrium for small `η > 0` (bubbly, and asymptotically bubbleless, by Proposition 2.8 and Corollary 3.5) |
 | Theorem 3 (bubble necessity: collapse or bubble, threshold `κ`) | `BubbleNecessity` / `collapse_or_bubble`, `collapse_bubble_threshold` | `f'(k) < G_d` is stated as: `c^t < D_t` infinitely often, for some `c > f'(k)`; `κ ∈ [0, ∞]` |
 | Corollary 3.6 (large capital, small dividends) | `ECMA/Theorem1` / `ECMA.theorem_1` | |
-| Theorem 4 (capital collapse) | `CapitalCollapse` / `capital_collapse` | |
+| Theorem 4 (capital collapse) | `CapitalCollapse` / `capital_collapse` | Lean also assumes Assumption 3 (the paper needs only Assumptions 1-2; the proof uses only feasibility and no-arbitrage). The claim in the footnote of the remark after Theorem 4 is not formalized |
 | Examples 1, 2 | `TechnologyExamples` / `cdDep_wageFn`, `cdDep_capital_collapse`, `cdDep_no_overaccumulation`, `cex_example_collapse` | |
 | Theorem 5 (continuum of equilibria) | `Continuum` / `continuum`, `SystemContext.stationaryPrice_pos` | |
 | Section 4 setup (Cobb-Douglas, log utility) | `CobbDouglas` / `cdSystemContext`, `cd_isSystemPath_iff` | |
