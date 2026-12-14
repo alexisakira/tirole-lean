@@ -1,0 +1,22 @@
+name = "Tirole"
+version = "0.1.0"
+defaultTargets = ["Tirole"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+# Brouwer fixed point theorem (MIT license), from
+# "Formalizing Scarf, Brouwer, and Nash in Lean" (ICML 2026).
+[[require]]
+name = "Gametheory"
+git = "https://github.com/math-xmum/Brouwer.git"
+rev = "0733484a2d5abc562d22dadd403e8a9006730448"
+
+[[lean_lib]]
+name = "Tirole"
