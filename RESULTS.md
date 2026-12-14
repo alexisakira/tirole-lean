@@ -42,12 +42,13 @@ These follow the text of the JET paper.
 | Theorem 1 (bubbleless equilibrium) | `BubblelessExistence` / `SystemContext.exists_unique_bubbleless`, `exists_unique_bubbleless_of_growth` | `G_d < R*` is stated as: `D_t ≤ c^t` eventually, for some `0 < c < R*` |
 | Lemma 3.2 (impossibility of bubbles I) | `BubbleImpossibility` / `IsSystemPath.isBubbleless_of_not_summable` | |
 | Lemma 3.3 (impossibility of bubbles II) | `BubbleImpossibility` / `IsSystemPath.unique_bubbleless_limsup` | |
-| Proposition 3.4 (long-run behavior), Lemma B.1 | `LongRun` / `IsSystemPath.longRun`, `k_converges`, `outcome_of_antitone`, `outcome_of_fall_le`, `outcome_of_fall_gt` | `R ≥ G_d` is stated as: `D_t ≤ c^t` eventually, for every `c > R`. Lemmas B.2-B.4 are proved in the form the proof uses: each case leads to one of the outcomes of Proposition 3.4 |
+| Proposition 3.4 (long-run behavior) | `LongRun` / `IsSystemPath.longRun` | `R ≥ G_d` is stated as: `D_t ≤ c^t` eventually, for every `c > R` |
 | Corollary 3.5 (unique asymptotically bubbly equilibrium) | `LongRun` / `IsSystemPath.asymptoticallyBubbly_unique` | |
-| Theorem 2 (trichotomy) | `Trichotomy` / `trichotomy`, `trichotomy_exclusive`, `IsSystemPath.eventually_mem_equilibriumSet` | Lemma B.5 is proved in the form the proof uses: `p_0 + η` is an equilibrium for small `η > 0` (bubbly, and asymptotically bubbleless, by Proposition 2.8 and Corollary 3.5) |
+| Theorem 2 (trichotomy) | `Trichotomy` / `trichotomy`, `trichotomy_exclusive` | |
 | Theorem 3 (bubble necessity: collapse or bubble, threshold `κ`) | `BubbleNecessity` / `collapse_or_bubble`, `collapse_bubble_threshold` | `f'(k) < G_d` is stated as: `c^t < D_t` infinitely often, for some `c > f'(k)`; `κ ∈ [0, ∞]` |
 | Corollary 3.6 (large capital, small dividends) | `ECMA/Theorem1` / `ECMA.theorem_1` | |
-| Theorem 4 (capital collapse) | `CapitalCollapse` / `capital_collapse` | Lean also assumes Assumption 3 (the paper needs only Assumptions 1-2; the proof uses only feasibility and no-arbitrage). The claim in the footnote of the remark after Theorem 4 is not formalized |
+| Theorem 4 (capital collapse) | `CapitalCollapseGeneral` / `capital_collapse_equilibrium` | Assumptions 1-2 only, for equilibria as in Definition 1. `CapitalCollapse` / `capital_collapse` is the same result for the equilibrium system |
+| Remark after Theorem 4, footnote (`ω(k)/k → 0`) | `CapitalCollapseGeneral` / `capital_collapse_of_wage_ratio` | |
 | Examples 1, 2 | `TechnologyExamples` / `cdDep_wageFn`, `cdDep_capital_collapse`, `cdDep_no_overaccumulation`, `cex_example_collapse` | |
 | Theorem 5 (continuum of equilibria) | `Continuum` / `continuum`, `SystemContext.stationaryPrice_pos` | |
 | Section 4 setup (Cobb-Douglas, log utility) | `CobbDouglas` / `cdSystemContext`, `cd_isSystemPath_iff` | |
@@ -56,6 +57,11 @@ These follow the text of the JET paper.
 | Examples 3, 4, 5 | `CobbDouglas` / `cd_example_collapse`, `cd_example_bubbly`, `cd_example_asymBubbleless` | Includes the claims in the text (Assumption 4, which case of Theorem 2 occurs) |
 | Lemma A.1 (continuity of saving) | `Saving` / `IsSavingFunction.continuousOn`, `uniform_tendsto` | |
 | Lemma A.2 (truncated economy) | `TruncatedEconomy` / `truncated_exists`; `Common/Brouwer` / `boxZeroTheorem` | Box zero theorem (Poincaré–Miranda) derived from Brouwer's theorem |
+| Lemma B.1 (capital converges when `p_t → 0`) | `LongRun` / `IsSystemPath.k_converges` | |
+| Lemma B.2 (rising interest rates) | `LongRunCases` / `IsSystemPath.rising_rates` | `R > G` is stated as `R_t > G` for some `t` (`R_t` increases). In Lemmas B.2-B.4, conditions on `R_t` are stated through `k_t` (equivalent, since `f'` is strictly decreasing) |
+| Lemma B.3 (interest rate falls to at most `G`) | `LongRunCases` / `IsSystemPath.rate_falls_below_G` | |
+| Lemma B.4 (interest rates fall only above `G`) | `LongRunCases` / `IsSystemPath.rates_fall_above_G` | |
+| Lemma B.5 (perturbation) | `LongRunCases` / `IsSystemPath.perturbation_bubbly` | |
 | Proposition D.1 (bubbly lower endpoint) | `BubblyMinimum` / `bubbly_lower_endpoint` | Uses `x_0 = 1/100` and explicit bounds instead of a Taylor expansion |
 
 ## ECMA comment

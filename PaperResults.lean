@@ -56,12 +56,13 @@ elab "#paper " label:str names:ident* : command => do
 #paper "JET Theorem 1" SystemContext.exists_unique_bubbleless SystemContext.exists_unique_bubbleless_of_growth -- thm:bubbleless
 #paper "JET Lemma 3.2" IsSystemPath.isBubbleless_of_not_summable -- lem:impossible1
 #paper "JET Lemma 3.3" IsSystemPath.unique_bubbleless_limsup -- lem:impossible2
-#paper "JET Proposition 3.4 and Lemma B.1" IsSystemPath.longRun IsSystemPath.k_converges IsSystemPath.outcome_of_antitone IsSystemPath.outcome_of_fall_le IsSystemPath.outcome_of_fall_gt -- prop:longrun
+#paper "JET Proposition 3.4" IsSystemPath.longRun -- prop:longrun
 #paper "JET Corollary 3.5" IsSystemPath.asymptoticallyBubbly_unique -- cor:unique_bubble
-#paper "JET Theorem 2" trichotomy trichotomy_exclusive IsSystemPath.eventually_mem_equilibriumSet -- thm:eqset
+#paper "JET Theorem 2" trichotomy trichotomy_exclusive -- thm:eqset
 #paper "JET Theorem 3" collapse_or_bubble collapse_bubble_threshold -- thm:necessity
 #paper "JET Corollary 3.6" Tirole.ECMA.theorem_1 -- cor:small_dividends
-#paper "JET Theorem 4 (under Assumption 3)" capital_collapse -- thm:curse
+#paper "JET Theorem 4" capital_collapse_equilibrium -- thm:curse
+#paper "JET Remark after Theorem 4 (footnote)" capital_collapse_of_wage_ratio -- rem:collapse
 #paper "JET Example 1" cdDep_wageFn cdDep_capital_collapse cdDep_no_overaccumulation -- curse_example1
 #paper "JET Example 2" cex_example_collapse -- curse_example2
 #paper "JET Theorem 5" continuum SystemContext.stationaryPrice_pos -- thm:continuum
@@ -77,6 +78,13 @@ elab "#paper " label:str names:ident* : command => do
 /-! JET Appendix A (lemmas for Section 2) -/
 #paper "JET Lemma A.1" IsSavingFunction.continuousOn IsSavingFunction.uniform_tendsto -- lem:s_cont
 #paper "JET Lemma A.2" truncated_exists boxZeroTheorem -- lem:Teq
+
+/-! JET Appendix B (lemmas for Section 3) -/
+#paper "JET Lemma B.1" IsSystemPath.k_converges -- lem:kconverge
+#paper "JET Lemma B.2" IsSystemPath.rising_rates -- lem:Rinc
+#paper "JET Lemma B.3" IsSystemPath.rate_falls_below_G -- lem:Rdec1
+#paper "JET Lemma B.4" IsSystemPath.rates_fall_above_G -- lem:Rdec2
+#paper "JET Lemma B.5" IsSystemPath.perturbation_bubbly -- lem:right
 
 /-! JET Online Appendix D -/
 #paper "JET Proposition D.1" bubbly_lower_endpoint -- prop:bubbly-minimum

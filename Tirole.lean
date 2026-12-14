@@ -36,3 +36,5 @@ import Tirole.JET.TechnologyExamples
 import Tirole.JET.BubblyMinimum
 import Tirole.ECMA.Theorem1
 import Tirole.ECMA.Examples
+import Tirole.JET.CapitalCollapseGeneral
+import Tirole.JET.LongRunCases

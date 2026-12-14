@@ -18,7 +18,10 @@ The proof follows the paper.
 
 Main results:
 * `perWorker'_le_of_wage_bound`: `k f'(k) ≤ M k^{1/2}` near `0`.
-* `capital_collapse`: the theorem.
+* `capital_collapse_of_feasible`: the core: collapse along any path that satisfies feasibility
+  and no-arbitrage (no assumption on preferences).
+* `capital_collapse`: the theorem, for the equilibrium system. The version for equilibria
+  under Assumptions 1-2 only is in `CapitalCollapseGeneral.lean`.
 * `capital_collapse_of_limit`: the earlier, weaker form of the theorem.
 -/
 
@@ -222,18 +225,18 @@ theorem exists_geometric_bound (hG : 0 < G) {α C ε M dl r : ℝ} (hα : 1 / 2 
 
 end Bound
 
-/-- **Capital collapse.** Suppose Assumptions 1-4 hold, the
-wage satisfies `ω(k) ≤ C k^α` on `(0, ε]` for some `α > 1/2`, and detrended dividends satisfy
-`d_t ≥ d̲ r^t` with `d̲ > 0` and `0 < r < 1`. Then there is `κ > 0` such that `k_t → 0` in every
-equilibrium with `k_0 ≤ κ`. -/
-theorem capital_collapse (hc : SystemContext U F G s) {α C ε dl r : ℝ} (hα : 1 / 2 < α)
+/-- **Capital collapse along feasible paths.** This is the core of the proof. Suppose the
+wage satisfies `ω(k) ≤ C k^α` on `(0, ε]` for some `α > 1/2`. Then there is `κ > 0` such
+that `k_t → 0` for every positive sequence `k_t` with `k_0 ≤ κ` that satisfies, together with
+some `p_t ≥ 0` and `d_t ≥ d̲ r^t`, feasibility `G k_{t+1} + p_t ≤ ω(k_t)` and the consequence
+`G d_{t+1} ≤ f'(k_{t+1}) p_t` of no-arbitrage. No assumption on preferences is used. -/
+theorem capital_collapse_of_feasible (hG : 0 < G) (hF : IsNeoclassical F)
+    (hanti : StrictAntiOn (perWorker' F) (Ioi 0)) {α C ε dl r : ℝ} (hα : 1 / 2 < α)
     (hε : 0 < ε) (hω : ∀ k, 0 < k → k ≤ ε → wageFn F k ≤ C * k ^ α) (hdl : 0 < dl)
-    (hr0 : 0 < r) (hr1 : r < 1) (hd : ∀ t, dl * r ^ t ≤ detD G D t) :
-    ∃ κ > 0, ∀ {K₀ : ℝ} {k p : ℕ → ℝ}, K₀ ≤ κ → IsSystemPath F G s D K₀ k p →
-      Tendsto k atTop (𝓝 0) := by
-  have hG := hc.hG
-  have hF := hc.tech.neo
-  have hanti := hc.tech.strictAnti
+    (hr0 : 0 < r) (hr1 : r < 1) :
+    ∃ κ > 0, ∀ {k p d : ℕ → ℝ}, k 0 ≤ κ → (∀ t, 0 < k t) → (∀ t, 0 ≤ p t) →
+      (∀ t, dl * r ^ t ≤ d t) → (∀ t, G * k (t + 1) + p t ≤ wageFn F (k t)) →
+      (∀ t, G * d (t + 1) ≤ perWorker' F (k (t + 1)) * p t) → Tendsto k atTop (𝓝 0) := by
   have hC : 0 < C := by
     have h1 := hω ε hε le_rfl
     have h2 := hF.wageFn_pos hε
@@ -243,9 +246,52 @@ theorem capital_collapse (hc : SystemContext U F G s) {α C ε dl r : ℝ} (hα 
   obtain ⟨M, hM, hf⟩ := perWorker'_le_of_wage_bound hF hanti hα hε hω
   obtain ⟨c, ρ, hc0, -, hρ0, hρ1, hx⟩ :=
     exists_geometric_bound hF hG hα hε hM hC hf hω hdl hr0 hr1
-  refine ⟨c, hc0, fun {K₀ k p} hK h => ?_⟩
+  refine ⟨c, hc0, fun {k p d} hK hk hp hd feas noarb => ?_⟩
+  -- comparison: `k_t ≤ c ρ^t`
+  have comp : ∀ t, k t ≤ c * ρ ^ t := by
+    intro t
+    induction t with
+    | zero => simpa using hK
+    | succ t ih =>
+      by_contra hlt
+      push Not at hlt
+      have hx0 : 0 < c * ρ ^ (t + 1) := by positivity
+      have hR := hanti hx0 (hk (t + 1)) hlt
+      have hw := wageFn_mono_of hF hanti (hk t) ih
+      have hwx := hF.wageFn_pos (by positivity : (0 : ℝ) < c * ρ ^ t)
+      have hpw : p t ≤ wageFn F (k t) := by
+        have := feas t; have := hk (t + 1); nlinarith
+      have hRk := hF.perWorker'_pos (hk (t + 1))
+      have e1 : G * (dl * r ^ (t + 1)) ≤ G * d (t + 1) :=
+        mul_le_mul_of_nonneg_left (hd (t + 1)) hG.le
+      have e2 : perWorker' F (k (t + 1)) * p t ≤ perWorker' F (k (t + 1)) * wageFn F (c * ρ ^ t) :=
+        mul_le_mul_of_nonneg_left (hpw.trans hw) hRk.le
+      have e3 : perWorker' F (k (t + 1)) * wageFn F (c * ρ ^ t) <
+          perWorker' F (c * ρ ^ (t + 1)) * wageFn F (c * ρ ^ t) :=
+        mul_lt_mul_of_pos_right hR hwx
+      linarith [noarb t, hx t]
+  have hlim : Tendsto (fun t => c * ρ ^ t) atTop (𝓝 0) := by
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hρ0.le hρ1).const_mul c
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim
+    (fun t => (hk t).le) comp
+
+/-- **Capital collapse**, for the equilibrium system (Assumptions 1-3). Suppose the
+wage satisfies `ω(k) ≤ C k^α` on `(0, ε]` for some `α > 1/2`, and detrended dividends satisfy
+`d_t ≥ d̲ r^t` with `d̲ > 0` and `0 < r < 1`. Then there is `κ > 0` such that `k_t → 0` in every
+equilibrium with `k_0 ≤ κ`. The version with Assumptions 1-2 only is
+`capital_collapse_equilibrium`. -/
+theorem capital_collapse (hc : SystemContext U F G s) {α C ε dl r : ℝ} (hα : 1 / 2 < α)
+    (hε : 0 < ε) (hω : ∀ k, 0 < k → k ≤ ε → wageFn F k ≤ C * k ^ α) (hdl : 0 < dl)
+    (hr0 : 0 < r) (hr1 : r < 1) (hd : ∀ t, dl * r ^ t ≤ detD G D t) :
+    ∃ κ > 0, ∀ {K₀ : ℝ} {k p : ℕ → ℝ}, K₀ ≤ κ → IsSystemPath F G s D K₀ k p →
+      Tendsto k atTop (𝓝 0) := by
+  have hG := hc.hG
+  have hF := hc.tech.neo
+  obtain ⟨κ, hκ, hcol⟩ :=
+    capital_collapse_of_feasible hG hF hc.tech.strictAnti hα hε hω hdl hr0 hr1
+  refine ⟨κ, hκ, fun {K₀ k p} hK h => ?_⟩
   -- feasibility: `G k_{t+1} + p_t < ω(k_t)`
-  have feas : ∀ t, G * k (t + 1) + p t < wageFn F (k t) := by
+  have feas : ∀ t, G * k (t + 1) + p t ≤ wageFn F (k t) := by
     intro t
     have hr := hc.resid_g (h.mem t)
     rw [← h.k_succ t] at hr
@@ -261,34 +307,7 @@ theorem capital_collapse (hc : SystemContext U F G s) {α C ε dl r : ℝ} (hα 
     have h2 : D (t + 1) / G ^ (t + 1) ≤ perWorker' F (k (t + 1)) * p t / G := by linarith
     rw [le_div_iff₀ hG] at h2
     linarith
-  -- comparison: `k_t ≤ c ρ^t`
-  have comp : ∀ t, k t ≤ c * ρ ^ t := by
-    intro t
-    induction t with
-    | zero => simpa [h.k_zero] using hK
-    | succ t ih =>
-      by_contra hlt
-      push Not at hlt
-      have hx0 : 0 < c * ρ ^ (t + 1) := by positivity
-      have hR := hanti hx0 (h.k_pos (t + 1)) hlt
-      have hw := wageFn_mono_of hF hanti (h.k_pos t) ih
-      have hwx := hF.wageFn_pos (by positivity : (0 : ℝ) < c * ρ ^ t)
-      have hp := h.p_nonneg t
-      have hpw : p t ≤ wageFn F (k t) := by
-        have := feas t; have := h.k_pos (t + 1); nlinarith
-      have hRk := hF.perWorker'_pos (h.k_pos (t + 1))
-      have e1 : G * (dl * r ^ (t + 1)) ≤ G * detD G D (t + 1) :=
-        mul_le_mul_of_nonneg_left (hd (t + 1)) hG.le
-      have e2 : perWorker' F (k (t + 1)) * p t ≤ perWorker' F (k (t + 1)) * wageFn F (c * ρ ^ t) :=
-        mul_le_mul_of_nonneg_left (hpw.trans hw) hRk.le
-      have e3 : perWorker' F (k (t + 1)) * wageFn F (c * ρ ^ t) <
-          perWorker' F (c * ρ ^ (t + 1)) * wageFn F (c * ρ ^ t) :=
-        mul_lt_mul_of_pos_right hR hwx
-      linarith [noarb t, hx t]
-  have hlim : Tendsto (fun t => c * ρ ^ t) atTop (𝓝 0) := by
-    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hρ0.le hρ1).const_mul c
-  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim
-    (fun t => (h.k_pos t).le) comp
+  exact hcol (by rw [h.k_zero]; exact hK) h.k_pos h.p_nonneg hd feas noarb
 
 /-- **Capital collapse**, earlier form of the theorem. Suppose Assumptions 1-4 hold,
 `d̲ r₁^t ≤ d_t ≤ d̄ r₂^t` with `0 < d̲` and `0 < r₁ ≤ r₂ < 1`, and `ω(k)/k^α → ω₀ ∈ (0, ∞)` as
