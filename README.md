@@ -53,6 +53,7 @@ asset price). The model and the definition of equilibrium are in
 | `Tirole/ECMA/` | The ECMA comment. Results are stated on the JET model and reuse the JET results |
 | `PaperResults.lean` | Check of every result, in paper order |
 | `RESULTS.md` | Each result, its Lean name, and remarks |
+| `figures/` | Python code for Figure 1 of the JET paper (not part of the Lean build) |
 
 ## How to install Lean and build
 
@@ -87,6 +88,20 @@ lake env lean PaperResults.lean
 
 elan reads the file `lean-toolchain` and installs the right Lean version (v4.35.0) itself.
 Without `lake exe cache get`, `lake build` compiles all of Mathlib, which takes hours.
+
+## Figure 1 of the JET paper
+
+The folder `figures/` contains `fig_examples.py`, which draws Figure 1 of the JET paper
+(the equilibrium paths of Examples 3-5), and its output `fig_examples.pdf`. It needs Python 3
+with NumPy and Matplotlib:
+
+```
+pip install numpy matplotlib
+python figures/fig_examples.py
+```
+
+This writes `figures/fig_examples.pdf`. With `--usetex`, the labels are typeset by a local
+LaTeX installation instead of Matplotlib's built-in Computer Modern fonts.
 
 ## Dependencies
 
