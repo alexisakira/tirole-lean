@@ -116,7 +116,8 @@ along the capital path `K`: `P_t = ∑_{j=t+1}^{T} D_j / (R_{t+1} ⋯ R_j)`. -/
 noncomputable def truncPrice (E : Economy) (T : ℕ) (K : ℕ → ℝ) (t : ℕ) : ℝ :=
   pvSum (fun n => E.rent n (K n)) E.D t (T - t)
 
-/-- The saving-market residual `H_t = K_{t+1} + P_t - N_t s_t(w_t, R_{t+1})`. -/
+/-- The saving-market residual `K_{t+1} + P_t - N_t s_t(w_t, R_{t+1})`, which is `-z_t` in the
+proof of Lemma A.2 of the JET paper. -/
 noncomputable def resid (E : Economy) (sv : ℕ → ℝ → ℝ → ℝ) (T : ℕ) (K : ℕ → ℝ) (t : ℕ) : ℝ :=
   K (t + 1) + truncPrice E T K t - E.N t * sv t (E.wage t (K t)) (E.rent (t + 1) (K (t + 1)))
 
