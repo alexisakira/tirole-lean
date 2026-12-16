@@ -4,7 +4,7 @@ This repository contains machine-checked proofs, in [Lean 4](https://lean-lang.o
 [Mathlib](https://github.com/leanprover-community/mathlib4), of all numbered results in two
 papers by Ngoc-Sang Pham and Alexis Akira Toda:
 
-* **ECMA**: "Comment on 'Asset Bubbles and Overlapping Generations'", *Econometrica* (2026).
+* **ECMA**: "[Comment on 'Asset Bubbles and Overlapping Generations'](https://doi.org/10.3982/ECTA24365)", *Econometrica* (2026).
 * **JET**: "Global Characterization of Equilibria in Tirole's (1985) Model with a
   Dividend-Paying Asset", revision for the *Journal of Economic Theory*, December 2026
   ([arXiv:2501.16560](https://arxiv.org/abs/2501.16560)).
