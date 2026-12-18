@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use these Lean proofs, please cite the paper below."
+title: 'Lean proofs for Tirole (1985) revisited'
+type: software
+authors:
+  - family-names: Pham
+    given-names: "Ngoc-Sang"
+  - family-names: Toda
+    given-names: "Alexis Akira"
+repository-code: "https://github.com/alexisakira/tirole-lean"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - economics
+preferred-citation:
+  type: article
+  title: "Comment on 'Asset Bubbles and Overlapping Generations' by Jean Tirole"
+  authors:
+    - family-names: Pham
+      given-names: "Ngoc-Sang"
+    - family-names: Toda
+      given-names: "Alexis Akira"
+  journal: "Econometrica"
+  year: 2026
+  doi: "10.3982/ECTA24365"
+  volume: 94
+  start: 1027
+  end: 1044
+references:
+  - type: article
+    title: "Global Characterization of Equilibria in Tirole's (1985) Model with a Dividend-Paying Asset"
+    authors:
+      - family-names: Pham
+        given-names: "Ngoc-Sang"
+      - family-names: Toda
+        given-names: "Alexis Akira"
+    year: 2025
+    url: "https://arxiv.org/abs/2501.16560"
+    identifiers:
+      - type: other
+        value: "arXiv:2501.16560"
