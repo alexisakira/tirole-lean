@@ -8,7 +8,7 @@ authors:
   - family-names: Toda
     given-names: "Alexis Akira"
 repository-code: "https://github.com/alexisakira/tirole-lean"
-license: MIT
+license: Apache-2.0
 keywords:
   - Lean 4
   - Mathlib
