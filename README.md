@@ -36,8 +36,6 @@ model and the definition of equilibrium are in `Tirole/JET/Model.lean`.
 | `Tirole/ECMA/` | The ECMA comment. Results are stated on the JET model and reuse the JET results |
 | `RESULTS.md` | Each result, its Lean name, and remarks |
 | `figures/` | Python code for Figure 1 of the JET paper (not part of the Lean build) |
-| `LICENSE` | MIT License |
-| `LICENSE` | MIT License |
 | `PaperResults.lean` | Lists each result, in paper order, with the Lean theorems that prove it, and checks their axioms |
 | `.github/workflows/lean.yml` | CI: builds the project and runs `PaperResults.lean` on every push |
 | `CITATION.cff` | How to cite (GitHub's "Cite this repository" button) |
